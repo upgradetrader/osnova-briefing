@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSNOVA · Briefing · 12.03.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0a0c10;
+    --bg2:      #0f1218;
+    --bg3:      #151922;
+    --border:   #1e2530;
+    --accent:   #e8c46a;
+    --accent2:  #4fc3f7;
+    --bull:     #26d07c;
+    --bear:     #f0485a;
+    --neutral:  #8fa0b3;
+    --text:     #dce6f0;
+    --dim:      #5a6d80;
+    --mono:     'Space Mono', monospace;
+    --sans:     'Outfit', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity:.35;
+  }
+
+  .wrap { position:relative; z-index:1; max-width:980px; margin:0 auto; padding:28px 20px 60px; }
+
+  /* ─── HEADER ─── */
+  header {
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding-bottom:18px; border-bottom:1px solid var(--border);
+    margin-bottom:22px;
+    animation: fadeD .5s ease both;
+  }
+  .logo { font-family:var(--mono); font-size:20px; font-weight:700; letter-spacing:.12em; color:var(--accent); }
+  .logo span { color:var(--dim); }
+  .meta { text-align:right; font-family:var(--mono); font-size:11px; color:var(--dim); line-height:1.9; }
+  .meta .date { color:var(--accent2); font-size:13px; }
+
+  /* ─── ALERT ─── */
+  .alert {
+    background:linear-gradient(90deg,rgba(240,72,90,.13),rgba(240,72,90,.03));
+    border:1px solid rgba(240,72,90,.35); border-left:3px solid var(--bear);
+    border-radius:6px; padding:12px 16px; margin-bottom:20px; font-size:13px;
+    animation: fadeD .5s .05s ease both;
+  }
+  .alert-lbl { font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--bear); margin-bottom:5px; }
+
+  /* ─── SECTION ─── */
+  .sec { margin-bottom:22px; animation: fadeU .5s ease both; }
+  .sec:nth-child(3){animation-delay:.05s}.sec:nth-child(4){animation-delay:.10s}
+  .sec:nth-child(5){animation-delay:.15s}.sec:nth-child(6){animation-delay:.20s}
+  .sec:nth-child(7){animation-delay:.25s}
+
+  .sec-hd { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .sec-tag {
+    font-family:var(--mono); font-size:10px; font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--accent);
+    background:rgba(232,196,106,.08); border:1px solid rgba(232,196,106,.2);
+    padding:3px 8px; border-radius:3px;
+  }
+  .sec-line { flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); }
+
+  /* ─── CARD ─── */
+  .card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+  .card+.card { margin-top:10px; }
+
+  /* ─── SESSIONS BAR ─── */
+  .sessions {
+    display:flex; gap:6px; flex-wrap:wrap; align-items:center;
+    background:var(--bg3); border:1px solid var(--border); border-radius:6px;
+    padding:9px 14px; margin-bottom:20px; font-family:var(--mono); font-size:11px;
+    animation: fadeD .5s ease both;
+  }
+  .s { display:flex; align-items:center; gap:5px; }
+  .s-dot { width:7px; height:7px; border-radius:50%; }
+  .d-as{background:#4fc3f7}.d-lo{background:#e8c46a}.d-ny{background:#26d07c}.d-rt{background:#f0485a}
+  .s-lbl{color:var(--dim)}.s-t{color:var(--text);font-weight:700}
+  .s-sep{color:var(--border)}
+
+  /* ─── BIAS TABLE ─── */
+  .bt { width:100%; border-collapse:collapse; }
+  .bt th {
+    font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--dim); padding:7px 10px; text-align:left;
+    border-bottom:1px solid var(--border); background:var(--bg3);
+  }
+  .bt td { padding:10px 10px; border-bottom:1px solid rgba(30,37,48,.7); vertical-align:top; font-size:13px; }
+  .bt tr:last-child td { border-bottom:none; }
+  .bt tr:hover td { background:rgba(255,255,255,.018); }
+
+  .pname { font-family:var(--mono); font-size:13px; font-weight:700; color:var(--text); letter-spacing:.05em; }
+  .pplat { font-size:10px; color:var(--dim); letter-spacing:.07em; margin-top:2px; }
+
+  .bdg {
+    display:inline-block; font-family:var(--mono); font-size:10px; font-weight:700;
+    padding:3px 8px; border-radius:3px; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap;
+  }
+  .b-bull{background:rgba(38,208,124,.12);color:var(--bull);border:1px solid rgba(38,208,124,.3)}
+  .b-bear{background:rgba(240,72,90,.12);color:var(--bear);border:1px solid rgba(240,72,90,.3)}
+  .b-neut{background:rgba(79,195,247,.10);color:var(--accent2);border:1px solid rgba(79,195,247,.25)}
+
+  /* signal strength dots */
+  .dots { display:flex; gap:3px; margin-top:5px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--border); }
+  .dot.bull{background:var(--bull)}.dot.bear{background:var(--bear)}.dot.neut{background:var(--accent2)}
+  .dot-lbl { font-size:11px; color:var(--dim); margin-top:3px; }
+
+  .comment { font-size:12px; color:var(--neutral); line-height:1.5; }
+
+  /* ─── NEWS ─── */
+  .news-item { display:flex; gap:14px; padding:13px 0; border-bottom:1px solid var(--border); }
+  .news-item:last-child { border-bottom:none; padding-bottom:0; }
+  .news-time { font-family:var(--mono); font-size:11px; color:var(--dim); min-width:58px; padding-top:1px; line-height:1.6; }
+  .news-body { flex:1; }
+  .news-title { font-size:13px; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .news-text { font-size:12px; color:var(--neutral); line-height:1.5; }
+  .tags { display:flex; gap:5px; flex-wrap:wrap; margin-top:7px; }
+  .tag { font-size:10px; font-family:var(--mono); padding:2px 7px; border-radius:3px; }
+  .t-bull{background:rgba(38,208,124,.1);color:var(--bull);border:1px solid rgba(38,208,124,.2)}
+  .t-bear{background:rgba(240,72,90,.1);color:var(--bear);border:1px solid rgba(240,72,90,.2)}
+  .t-neut{background:rgba(143,160,179,.1);color:var(--neutral);border:1px solid rgba(143,160,179,.2)}
+
+  /* ─── MACRO GRID ─── */
+  .mgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media(max-width:600px){.mgrid{grid-template-columns:1fr}}
+  .mcard { background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:13px 15px; }
+  .mcard-t { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:7px; }
+  .mcard p { font-size:13px; line-height:1.55; }
+  .ha { color:var(--accent); font-weight:600; }
+  .hb { color:var(--bear); font-weight:600; }
+  .hg { color:var(--bull); font-weight:600; }
+
+  /* ─── COT TABLE ─── */
+  .ct { width:100%; border-collapse:collapse; }
+  .ct th { font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--dim); padding:7px 10px; text-align:left; border-bottom:1px solid var(--border); background:var(--bg3); }
+  .ct td { padding:9px 10px; font-size:12.5px; border-bottom:1px solid rgba(30,37,48,.6); vertical-align:middle; }
+  .ct tr:last-child td{border-bottom:none}
+  .ct tr:hover td{background:rgba(255,255,255,.015)}
+  .bar-w{display:flex;align-items:center;gap:6px}
+  .bar-bg{width:80px;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .bar-f{height:100%;border-radius:3px}
+  .bf-b{background:var(--bull)}.bf-r{background:var(--bear)}.bf-n{background:var(--neutral)}
+  .cv{font-family:var(--mono);font-size:11px}
+
+  /* ─── CORR ─── */
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:600px){.cgrid{grid-template-columns:1fr}}
+  .citem{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+  .cpair{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent2);letter-spacing:.07em}
+  .carr{font-size:12px;font-weight:700}
+  .car-b{color:var(--bull)}.car-r{color:var(--bear)}
+  .cdesc{font-size:12px;color:var(--neutral);line-height:1.45}
+
+  /* ─── RISKS ─── */
+  .rlist{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .ritem{display:flex;gap:12px;align-items:flex-start;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px 14px}
+  .rnum{font-family:var(--mono);font-size:18px;font-weight:700;color:rgba(232,196,106,.22);min-width:22px;line-height:1.2}
+  .rcont{flex:1}
+  .rtitle{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .rbody{font-size:12px;color:var(--neutral);line-height:1.45}
+  .rtime{font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(232,196,106,.08);border:1px solid rgba(232,196,106,.2);padding:2px 6px;border-radius:3px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+
+  /* ─── FOOTER ─── */
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .fbrand{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .fbrand strong{color:var(--accent)}
+  .fnote{font-size:11px;color:var(--dim);font-style:italic}
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeD{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeU{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  b{font-weight:600;color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="logo">OSNOVA <span>·</span> BRIEFING</div>
+    </div>
+    <div class="meta">
+      <div class="date">Четвер, 12 березня 2026</div>
+      <div>Опубліковано 08:15 London</div>
+    </div>
+  </header>
+
+  <!-- ALERT -->
+  <div class="alert">
+    <div class="alert-lbl">⚠ Активний геополітичний ризик — Ормузька протока</div>
+    Новий верховний лідер Ірану заявив, що протока залишатиметься закритою як «інструмент тиску». Сьогодні вранці атаковано ще 3 судна в Перській затоці. WTI злетів до <b class="hb">~$94</b>, Brent торкнувся <b class="hb">$100</b>. Флот США <b>не готовий</b> забезпечити ескорт танкерів до кінця місяця. Ф'ючерси американських індексів відкриваються з падінням <b class="hb">~1%</b>.
+  </div>
+
+  <!-- SESSIONS -->
+  <div class="sessions">
+    <div class="s"><div class="s-dot d-as"></div><span class="s-lbl">Азія</span>&nbsp;<span class="s-t">00:00</span></div>
+    <span class="s-sep">·</span>
+    <div class="s"><div class="s-dot d-lo"></div><span class="s-lbl">Лондон</span>&nbsp;<span class="s-t">08:00</span></div>
+    <span class="s-sep">·</span>
+    <div class="s"><div class="s-dot d-ny"></div><span class="s-lbl">Нью-Йорк</span>&nbsp;<span class="s-t">12:00</span></div>
+    <span class="s-sep">·</span>
+    <div class="s"><div class="s-dot d-rt"></div><span class="s-lbl">Фондовий ринок (NYSE)</span>&nbsp;<span class="s-t">13:30</span></div>
+    <span class="s-sep" style="margin-left:6px;font-size:10px;color:var(--dim)">· США: літній час (до 30.03)</span>
+  </div>
+
+  <!-- 01 BIAS TABLE -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">01 · Напрямок по активах</div><div class="sec-line"></div></div>
+    <div class="card" style="padding:0;overflow:hidden;border-radius:8px">
+      <table class="bt">
+        <thead>
+          <tr>
+            <th>Інструмент</th>
+            <th>Напрямок</th>
+            <th>Сила сигналу</th>
+            <th>Коментар</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td><div class="pname">XAUUSD</div><div class="pplat">Oanda · Золото</div></td>
+            <td><span class="bdg b-bull">Зростання</span></td>
+            <td>
+              <div class="dots"><div class="dot bull"></div><div class="dot bull"></div><div class="dot bull"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Середня</div>
+            </td>
+            <td class="comment">Геополітика та страх інфляції підтримують золото. Після корекції від максимуму $5,595 — ціна знову відновлюється вгору. Слабий ринок праці США (NFP -92K) посилює очікування того, що ФРС не підвищуватиме ставку — це додатково сприяє зростанню золота.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">EURUSD</div><div class="pplat">Oanda · Євро/Долар</div></td>
+            <td><span class="bdg b-bear">Зниження</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Середня</div>
+            </td>
+            <td class="comment">Великі гравці ринку 3 тижні поспіль скорочують позиції на зростання євро. Долар посилюється на тлі геополітики. Нафтовий шок ускладнює ситуацію для ЄЦБ — ринок переоцінює темп зниження ставок у Єврозоні.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">GBPUSD</div><div class="pplat">Oanda · Фунт/Долар</div></td>
+            <td><span class="bdg b-bear">Зниження</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Вище середньої</div>
+            </td>
+            <td class="comment">Інституційні фонди (пенсійні, страхові) тримають рекордну кількість ставок на зниження фунта — 110 тис. контрактів. Ціна ще не відіграла це позиціонування повністю. Прогноз зростання ВВП Великої Британії переглянуто вниз.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">USDCAD</div><div class="pplat">Oanda · Долар/Канадський $</div></td>
+            <td><span class="bdg b-bear">USD вниз / CAD вгору</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Помірна</div>
+            </td>
+            <td class="comment">Канадський долар — найкраща валюта серед G7 цього тижня. Нафта WTI >$94 = значні надходження від експорту в Канаду. Банк Канади утримує ставку 2.25%. Є двосторонній ризик: якщо геополітика різко погіршиться — долар знову почне посилюватись як захисний актив.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">USDCHF</div><div class="pplat">Oanda · Долар/Франк</div></td>
+            <td><span class="bdg b-neut">Нейтральний</span></td>
+            <td>
+              <div class="dots"><div class="dot neut"></div><div class="dot neut"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Низька</div>
+            </td>
+            <td class="comment">Швейцарський франк поблизу історичних максимумів як захисний актив. Але Швейцарський національний банк попереджає про можливе втручання у ринок для зупинки надмірного зміцнення франка. Не найкращий актив для трейдингу в поточних умовах.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">US100</div><div class="pplat">Forex.com · Nasdaq 100</div></td>
+            <td><span class="bdg b-bear">Зниження</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Середня</div>
+            </td>
+            <td class="comment">Ф'ючерси відкриваються з падінням ~0.9% сьогодні. Нафта вище $94 = страх одночасного зростання інфляції та уповільнення економіки. Технологічний сектор найбільш вразливий до зростання реальних ставок.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">US500</div><div class="pplat">Forex.com · S&amp;P 500</div></td>
+            <td><span class="bdg b-bear">Зниження</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Середня</div>
+            </td>
+            <td class="comment">Індекс лише на 3.2% нижче від рекорду — падіння поки відносно стримане. Але банківський сектор під тиском: Morgan Stanley та інші обмежили виведення коштів з приватних кредитних фондів — тривога щодо якості позик.</td>
+          </tr>
+
+          <tr>
+            <td><div class="pname">GER40</div><div class="pplat">Forex.com · DAX 40</div></td>
+            <td><span class="bdg b-bear">Зниження</span></td>
+            <td>
+              <div class="dots"><div class="dot bear"></div><div class="dot bear"></div><div class="dot bear"></div><div class="dot"></div><div class="dot"></div></div>
+              <div class="dot-lbl">Середня</div>
+            </td>
+            <td class="comment">Вчора -1.4%. Rheinmetall -5%, Henkel -4%, SAP -2.2% після розчаровуючих прогнозів на 2026. Прибутковість німецьких держоблігацій зросла до 2.89% — ринок закладає нову інфляційну хвилю від нафти. Індекс -4.9% за місяць.</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 02 NEWS -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">02 · Новини та їх вплив</div><div class="sec-line"></div></div>
+    <div class="card">
+
+      <div class="news-item">
+        <div class="news-time">Сьогодні<br>Ранок</div>
+        <div class="news-body">
+          <div class="news-title">🔴 Нові атаки в Перській затоці — Іран закриває протоку</div>
+          <div class="news-text">
+            Новий верховний лідер Ірану Моджтаба Хаменеї оголосив, що Ормузька протока залишатиметься закритою. Вранці атаковано ще 3 судна. WTI піднявся до ~$94 (+7%), Brent торкнувся $100. Ірак закрив портові термінали. США визнали: флот <b>не готовий до ескорту</b> до кінця місяця.
+          </div>
+          <div class="tags">
+            <span class="tag t-bull">XAUUSD ↑ захисний попит</span>
+            <span class="tag t-bull">USDCHF ↓ франк як захисний актив</span>
+            <span class="tag t-bull">USDCAD ↓ CAD на нафті</span>
+            <span class="tag t-bear">US100 / US500 / GER40 ↓↓</span>
+            <span class="tag t-bear">EURUSD ↓ долар посилюється</span>
+            <span class="tag t-bear">GBPUSD ↓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-time">Сьогодні<br>15:30 Lon</div>
+        <div class="news-body">
+          <div class="news-title">🟢 Первинні заявки по безробіттю США — вийшли</div>
+          <div class="news-text">
+            Результат: <b>213,000</b> — трохи краще прогнозу (215,000). Ринок праці технічно стійкий. Але ринок майже не відреагував — нафта повністю перетягнула увагу. Нагадаємо: минулого тижня NFP показав <b>-92,000 робочих місць</b> — найгірший результат за кілька місяців.
+          </div>
+          <div class="tags">
+            <span class="tag t-neut">USD: нейтрально</span>
+            <span class="tag t-bull">XAUUSD: слабка підтримка</span>
+            <span class="tag t-neut">Ринок ігнорує — нафта важливіша</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-time">Вчора<br>15:30 Lon</div>
+        <div class="news-body">
+          <div class="news-title">🟡 Інфляція США (CPI) лютий — точно в прогноз</div>
+          <div class="news-text">
+            Загальна інфляція: <b>+2.4% рік до року</b> (прогноз +2.4%). Базова (без енергії та продуктів): <b>+0.2% за місяць</b> — найнижчий показник з літа 2025. Ринок проігнорував дані: справжня загроза інфляції зараз — нафта через Іран, а не споживчі ціни.
+          </div>
+          <div class="tags">
+            <span class="tag t-neut">USD: нейтрально</span>
+            <span class="tag t-neut">Реакція ринку: мінімальна</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-item" style="border-bottom:none">
+        <div class="news-time">Завтра<br>П'ятниця</div>
+        <div class="news-body">
+          <div class="news-title">📅 Важливий блок даних — завтра та наступного тижня</div>
+          <div class="news-text">
+            <b>13.03 · 15:30</b> — Другий перегляд ВВП США за Q4 2025. Якщо переглянуть вниз → посилення страху рецесії, золото вгору, індекси вниз.<br>
+            <b>13.03 · 17:00</b> — Університет Мічигану: очікування інфляції на 5 років. Якщо вийде вище → ФРС ще менше шансів знижувати ставку → долар вгору.<br>
+            <b>13.03 · 17:00</b> — JOLTS: кількість відкритих вакансій.<br>
+            <b>18.03 · 21:00</b> — Рішення ФРС по ставці (ключова подія тижня).
+          </div>
+          <div class="tags">
+            <span class="tag t-bear">Слабкий ВВП → XAUUSD ↑, індекси ↓</span>
+            <span class="tag t-bear">Висока інфляція в очікуваннях → USD ↑</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 03 MACRO -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">03 · Макро контекст</div><div class="sec-line"></div></div>
+    <div class="mgrid">
+      <div class="mcard">
+        <div class="mcard-t">🛢 Нафта та Ормузька протока</div>
+        <p>WTI <span class="ha">~$94</span>, Brent <span class="ha">~$99–100</span>. Через протоку проходить 20% світового видобутку нафти — і вона фактично заблокована з 28 лютого. МЕА випустило 400 млн барелів із резервів — <span class="hb">не зупинило зростання цін</span>. Аналітики попереджають: якщо ситуація не зміниться до кінця місяця — нафта може досягти $135–150.</p>
+      </div>
+      <div class="mcard">
+        <div class="mcard-t">🏦 ФРС та ставки США</div>
+        <p>Ставка: <span class="ha">3.50–3.75%</span>. Рішення 18 березня: ринок на 95.6% очікує незмінну ставку. ФРС у складній ситуації: ринок праці послаблюється (NFP -92K), але нафтовий шок може знову підштовхнути інфляцію. Знижувати ставку = ризик розкрутити інфляцію. Тримати = ризик рецесії.</p>
+      </div>
+      <div class="mcard">
+        <div class="mcard-t">💵 Долар США (DXY)</div>
+        <p>DXY <span class="ha">~99.1</span>. Великі спекулятивні гравці ще 2 тижні тому тримали ставок на падіння долара на $22.7 млрд — рекорд за 5 років. Зараз ці позиції активно закриваються: обсяг скоротився до $13.1 млрд. Долар отримує підтримку як захисний актив на тлі війни.</p>
+      </div>
+      <div class="mcard">
+        <div class="mcard-t">🇩🇪 Європа / GER40</div>
+        <p>Прибутковість німецьких держоблігацій <span class="ha">2.89%</span> при інфляції 1.9% — ринок закладає нову інфляційну хвилю від нафти. Rheinmetall, SAP, Henkel дали слабкі прогнози. DAX <span class="hb">-4.9% за місяць</span>, відстає від американських індексів.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 COT -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">04 · COT — позиції великих гравців</div><div class="sec-line"></div></div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:10px;padding:0 2px">
+      Звіт CFTC від <b style="color:var(--text)">06.03.2026</b> · Наступний: 13.03 · 
+      <b style="color:var(--neutral)">Великі спекулянти</b> = хедж-фонди, торгові алгоритми · 
+      <b style="color:var(--neutral)">Інституційні менеджери</b> = пенсійні та страхові фонди · 
+      <b style="color:var(--neutral)">Комерційні учасники</b> = корпорації та банки, що страхують свої реальні угоди
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;border-radius:8px">
+      <table class="ct">
+        <thead>
+          <tr>
+            <th>Пара</th>
+            <th>Хто звітує</th>
+            <th>Позиція</th>
+            <th>Сила сигналу</th>
+            <th>Що це означає</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pname" style="font-size:13px">DXY (Долар)</span></td>
+            <td style="font-size:11px;color:var(--neutral)">Інституційні менеджери</td>
+            <td><span class="bdg b-bull">Перейшли в лонг</span></td>
+            <td><div class="bar-w"><div class="bar-bg"><div class="bar-f bf-b" style="width:70%"></div></div><span class="cv" style="color:var(--bull)">Розворот</span></div></td>
+            <td style="font-size:12px;color:var(--neutral)">Великі інституції переключились з ставок на зниження долара до ставок на зростання. Ставок на падіння було $22.7 млрд — скоротились до $13.1 млрд за 2 тижні. Підтримує долар.</td>
+          </tr>
+          <tr>
+            <td><span class="pname" style="font-size:13px">EURUSD</span></td>
+            <td style="font-size:11px;color:var(--neutral)">Великі спекулянти</td>
+            <td><span class="bdg b-bear">Лонги скорочуються</span></td>
+            <td><div class="bar-w"><div class="bar-bg"><div class="bar-f bf-r" style="width:65%"></div></div><span class="cv" style="color:var(--bear)">Ліквідація</span></div></td>
+            <td style="font-size:12px;color:var(--neutral)">3 тижні поспіль хедж-фонди закривають позиції на зростання євро. Одночасно відкривають ставки на його падіння (+31 тис. контрактів). Підтверджує ведмежий сигнал по EUR.</td>
+          </tr>
+          <tr>
+            <td><span class="pname" style="font-size:13px">GBPUSD</span></td>
+            <td style="font-size:11px;color:var(--neutral)">Інституційні менеджери</td>
+            <td><span class="bdg b-bear">Рекордні шорти</span></td>
+            <td><div class="bar-w"><div class="bar-bg"><div class="bar-f bf-r" style="width:92%"></div></div><span class="cv" style="color:var(--bear)">Екстремум</span></div></td>
+            <td style="font-size:12px;color:var(--neutral)">110 тис. контрактів на зниження фунта — рекорд за всю історію, і лише 12 тис. до абсолютного рекорду. Ціна фунта поки не впала відповідно — тобто потенціал падіння ще не реалізовано.</td>
+          </tr>
+          <tr>
+            <td><span class="pname" style="font-size:13px">USDCAD</span></td>
+            <td style="font-size:11px;color:var(--neutral)">Великі спекулянти + Інституції</td>
+            <td><span class="bdg b-neut">Лонги зменшуються</span></td>
+            <td><div class="bar-w"><div class="bar-bg"><div class="bar-f bf-n" style="width:35%"></div></div><span class="cv" style="color:var(--neutral)">Помірно</span></div></td>
+            <td style="font-size:12px;color:var(--neutral)">Гравці поступово закривають ставки на зростання USD/CAD. Канадський долар зміцнюється завдяки нафті — великі гравці це враховують.</td>
+          </tr>
+          <tr>
+            <td><span class="pname" style="font-size:13px">XAUUSD</span></td>
+            <td style="font-size:11px;color:var(--neutral)">Великі спекулянти + Інституції</td>
+            <td><span class="bdg b-bull">Нарощують лонги</span></td>
+            <td><div class="bar-w"><div class="bar-bg"><div class="bar-f bf-b" style="width:75%"></div></div><span class="cv" style="color:var(--bull)">Накопичення</span></div></td>
+            <td style="font-size:12px;color:var(--neutral)">Обидві групи збільшують ставки на зростання золота. Центробанки (Польща, EM) продовжують купувати. Геополітика + очікування замороженої ставки ФРС = структурна підтримка золота.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 05 CORRELATIONS -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">05 · Кореляції</div><div class="sec-line"></div></div>
+    <div class="cgrid">
+      <div class="citem">
+        <div class="cpair">Нафта → USDCAD</div>
+        <div class="carr car-r">↑ Нафта → ↓ USDCAD (CAD зміцнюється)</div>
+        <div class="cdesc">Зростання WTI понад $90 збільшує надходження від експорту до Канади, що підтримує канадський долар. Найсильніша кореляція серед торгованих пар прямо зараз.</div>
+      </div>
+      <div class="citem">
+        <div class="cpair">Нафта + геополітика → XAUUSD</div>
+        <div class="carr car-b">↑ Обидва фактори → ↑ Золото</div>
+        <div class="cdesc">Нафтовий шок = очікування інфляції = попит на захисний актив. Геополітична невизначеність додає окремий потік покупців у золото.</div>
+      </div>
+      <div class="citem">
+        <div class="cpair">Долар (DXY) → EURUSD / GBPUSD</div>
+        <div class="carr car-r">↑ Долар → ↓ EUR та ↓ GBP</div>
+        <div class="cdesc">Долар відновлюється після масового закриття ставок на його падіння. Одночасний тиск геополітики посилює рух проти євро та фунта.</div>
+      </div>
+      <div class="citem">
+        <div class="cpair">Нафта → Фондові індекси</div>
+        <div class="carr car-r">↑ Нафта понад $90 → ↓ US100 / US500 / GER40</div>
+        <div class="cdesc">Дорога нафта = вищі витрати для бізнесу + страх нової інфляції = продажі акцій. Виняток: енергетичні компанії (Chevron, Exxon) — у плюсі.</div>
+      </div>
+      <div class="citem">
+        <div class="cpair">Геополітика → USDCHF</div>
+        <div class="carr car-r">↑ Ризик → ↓ USDCHF (франк зміцнюється)</div>
+        <div class="cdesc">Швейцарський франк традиційно зміцнюється в кризові моменти. Але Швейцарський нацбанк попередив про можливе втручання — це обмежує потенціал подальшого зміцнення.</div>
+      </div>
+      <div class="citem">
+        <div class="cpair">ФРС у пастці → Золото</div>
+        <div class="carr car-b">Заморожена ставка → структурна підтримка золота</div>
+        <div class="cdesc">ФРС не може знижувати ставку через нафтову інфляцію, але й підвищувати — через слабкий ринок праці. Цей глухий кут довгостроково сприяє золоту.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 RISKS -->
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-tag">06 · Ризики дня</div><div class="sec-line"></div></div>
+    <ul class="rlist">
+      <li class="ritem">
+        <div class="rnum">01</div>
+        <div class="rcont">
+          <div class="rtitle">🔴 Ормузька протока — нові атаки чи дипломатичний сигнал</div>
+          <div class="rbody">Будь-яке повідомлення про нові атаки = миттєвий стрибок нафти та золота, падіння індексів. І навпаки — будь-який натяк на переговори або розблокування протоки = різкий відскок індексів вгору і зниження золота та нафти. Найважливіший фактор сьогодні.</div>
+        </div>
+        <div class="rtime">Безперервно</div>
+      </li>
+      <li class="ritem">
+        <div class="rnum">02</div>
+        <div class="rcont">
+          <div class="rtitle">📊 ВВП США Q4 + Інфляційні очікування (Мічиган)</div>
+          <div class="rbody">Якщо ВВП переглянуть вниз — посилиться страх рецесії: золото вгору, індекси вниз. Якщо довгострокові інфляційні очікування вийдуть вище прогнозу — ФРС ще менше можливостей для зниження ставки → долар вгору.</div>
+        </div>
+        <div class="rtime">Завтра 15:30 + 17:00</div>
+      </li>
+      <li class="ritem">
+        <div class="rnum">03</div>
+        <div class="rcont">
+          <div class="rtitle">🏦 Рішення ФРС по ставці</div>
+          <div class="rbody">Саме рішення очевидне — ставку залишать без змін. Але тон коментарів голови ФРС Пауелла щодо інфляції та стану економіки може суттєво вплинути на ринки. М'який тон = золото вгору, долар вниз. Жорсткий тон = долар вгору, золото в консолідації.</div>
+        </div>
+        <div class="rtime">18.03 · 21:00</div>
+      </li>
+      <li class="ritem">
+        <div class="rnum">04</div>
+        <div class="rcont">
+          <div class="rtitle">💰 Тривога в банківському секторі</div>
+          <div class="rbody">Morgan Stanley та Cliffwater обмежили виведення коштів з приватних кредитних фондів. Якщо ця практика поширюється на інші фінансові установи — це посилить тиск на US500 та GER40.</div>
+        </div>
+        <div class="rtime">Ongoing</div>
+      </li>
+      <li class="ritem">
+        <div class="rnum">05</div>
+        <div class="rcont">
+          <div class="rtitle">🇨🇭 Можливе втручання Швейцарського нацбанку</div>
+          <div class="rbody">Якщо SNB активно вийде на ринок для послаблення франка — USDCHF може різко відскочити вгору. Уникаємо агресивних ставок на зниження USDCHF до отримання підтвердження.</div>
+        </div>
+        <div class="rtime">Будь-коли</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="fbrand"><strong>OSNOVA</strong> · Trading Community</div>
+    <div class="fnote">Брифінг носить інформаційний характер. Не є інвестиційною порадою.</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--dim)">Підготовлено <strong style="color:var(--accent)">Upgradetrader</strong></div>
+  </footer>
+
+</div>
+</body>
+</html>
